@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto - CineLuciernaga</title>
+</head>
+<body>
+
+<h1>Contacto</h1>
+
+<p>
+    ¿Tienes alguna consulta o sugerencia?
+    Escríbenos mediante el siguiente formulario.
+</p>
+
+<p th:if="${error}"
+   th:text="${error}">
+</p>
+
+<p th:if="${confirmacion}"
+   th:text="${confirmacion}">
+</p>
+
+<form th:if="${confirmacion == null}"
+      th:action="@{/contacto}"
+      method="post">
+
+    <label for="nombre">Nombre:</label>
+    <input type="text"
+           id="nombre"
+           name="nombre"
+           th:value="${nombre}"
+           required
+           maxlength="100">
+
+    <br><br>
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email"
+           id="email"
+           name="email"
+           th:value="${email}"
+           required
+           maxlength="150">
+
+    <br><br>
+
+    <label for="mensaje">Mensaje:</label>
+    <textarea id="mensaje"
+              name="mensaje"
+              rows="5"
+              required
+              maxlength="1000"
+              th:text="${mensaje}"></textarea>
+
+    <br><br>
+
+    <button type="submit">Enviar mensaje</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>

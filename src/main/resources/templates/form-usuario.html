@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulario de usuario</title>
+</head>
+<body>
+
+<h1 th:text="${usuario.id == null ? 'Crear usuario' : 'Editar usuario'}">
+    Usuario
+</h1>
+
+<p th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/admin/usuarios/guardar}" method="post">
+
+    <input type="hidden" name="id" th:value="${usuario.id}">
+
+    <label for="nombre">Nombre:</label>
+    <input type="text"
+           id="nombre"
+           name="nombre"
+           th:value="${usuario.nombre}"
+           required>
+
+    <br><br>
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email"
+           id="email"
+           name="email"
+           th:value="${usuario.email}"
+           required>
+
+    <br><br>
+
+    <label for="password">Contraseña:</label>
+    <input type="password"
+           id="password"
+           name="password"
+           th:required="${usuario.id == null}">
+
+    <p th:if="${usuario.id != null}">
+        Deje la contraseña vacía si no desea cambiarla.
+    </p>
+
+    <br>
+
+    <label for="rolId">Rol:</label>
+    <select id="rolId" name="rolId" required>
+        <option value="">Seleccione un rol</option>
+
+        <option th:each="rol : ${roles}"
+                th:value="${rol.id}"
+                th:text="${rol.nombre}"
+                th:selected="${usuario.rol != null and usuario.rol.id == rol.id}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Guardar</button>
+
+    <a th:href="@{/admin/usuarios}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

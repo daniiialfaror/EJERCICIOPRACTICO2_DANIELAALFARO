@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administrar películas</title>
+</head>
+<body>
+
+    <h1>Administración de películas</h1>
+
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+
+    <a th:href="@{/admin/peliculas/nueva}">Agregar película</a>
+
+    <hr>
+
+    <div th:each="pelicula : ${peliculas}">
+        <h3 th:text="${pelicula.titulo}">Título</h3>
+
+        <p>Género: <span th:text="${pelicula.genero}"></span></p>
+
+        <p>Duración:
+            <span th:text="${pelicula.duracionMin}"></span> minutos
+        </p>
+
+        <p>Estado:
+            <span th:text="${pelicula.activa ? 'Activa' : 'Inactiva'}"></span>
+        </p>
+
+        <a th:href="@{/admin/peliculas/editar/{id}(id=${pelicula.id})}">
+            Editar
+        </a>
+
+        <form th:action="@{/admin/peliculas/desactivar/{id}(id=${pelicula.id})}"
+              method="post">
+            <button type="submit">Desactivar</button>
+        </form>
+
+        <hr>
+    </div>
+
+    <a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>

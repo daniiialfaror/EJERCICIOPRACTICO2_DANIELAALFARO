@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Funciones - Cine Luciérnaga</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<header>
+    <h1>Cine Luciérnaga</h1>
+
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/peliculas}">Películas</a>
+        <a th:href="@{/funciones}">Funciones</a>
+        <a th:href="@{/reservas}">Mis reservas</a>
+        <a th:href="@{/contacto}">Contacto</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+
+    <h2>Buscar funciones</h2>
+
+    <!-- Mensajes de resultado -->
+    <p th:if="${mensaje}"
+       th:text="${mensaje}"
+       style="color: green;">
+    </p>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       style="color: red;">
+    </p>
+
+    <!-- Formulario de filtros -->
+    <form th:action="@{/funciones}" method="get">
+
+        <label for="titulo">Título de la película:</label>
+
+        <input type="text"
+               id="titulo"
+               name="titulo"
+               th:value="${tituloFiltro}"
+               placeholder="Buscar película">
+
+        <br><br>
+
+        <label for="genero">Género:</label>
+
+        <select id="genero" name="genero">
+
+            <option value="">Todos los géneros</option>
+
+            <option th:each="g : ${generos}"
+                    th:value="${g}"
+                    th:text="${g}"
+                    th:selected="${generoFiltro == g}">
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label for="fechaInicio">Desde:</label>
+
+        <input type="date"
+               id="fechaInicio"
+               name="fechaInicio"
+               th:value="${fechaInicioFiltro}">
+
+        <br><br>
+
+        <label for="fechaFin">Hasta:</label>
+
+        <input type="date"
+               id="fechaFin"
+               name="fechaFin"
+               th:value="${fechaFinFiltro}">
+
+        <br><br>
+
+        <button type="submit">Buscar</button>
+
+        <a th:href="@{/funciones}">Limpiar filtros</a>
+
+    </form>
+
+    <hr>
+
+    <!-- Resultados de la cartelera -->
+    <section>
+
+        <h2>Funciones disponibles</h2>
+
+        <p th:if="${#lists.isEmpty(funciones)}">
+            No hay funciones disponibles para los filtros seleccionados.
+        </p>
+
+        <table th:if="${!#lists.isEmpty(funciones)}" border="1">
+
+            <thead>
+            <tr>
+                <th>Película</th>
+                <th>Género</th>
+                <th>Fecha y hora</th>
+                <th>Precio</th>
+                <th>Capacidad</th>
+                <th>Reservar</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="funcion : ${funciones}">
+
+                <td th:text="${funcion.pelicula.titulo}">
+                    Película
+                </td>
+
+                <td th:text="${funcion.pelicula.genero}">
+                    Género
+                </td>
+
+                <td th:text="${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">
+                    Fecha y hora
+                </td>
+
+                <td th:text="${funcion.precio}">
+                    Precio
+                </td>
+
+                <td th:text="${funcion.capacidad}">
+                    Capacidad
+                </td>
+
+                <td>
+
+                    <form th:action="@{/reservas/crear/{id}(id=${funcion.id})}"
+                          method="post">
+
+                        <label>
+                            Entradas:
+                            <input type="number"
+                                   name="cantidad"
+                                   min="1"
+                                   th:max="${funcion.capacidad}"
+                                   value="1"
+                                   required>
+                        </label>
+
+                        <button type="submit">
+                            Reservar
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Cine Luciérnaga. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
