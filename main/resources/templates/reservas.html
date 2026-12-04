@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis reservas - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <header>
+        <h1>Cine Luciérnaga</h1>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/peliculas}">Películas</a>
+            <a th:href="@{/funciones}">Funciones</a>
+            <a th:href="@{/reservas}">Mis reservas</a>
+
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Mis reservas</h2>
+
+        <p>Consulta y administra tus reservas.</p>
+
+        <p th:if="${mensaje}" th:text="${mensaje}" style="color:green;"></p>
+        <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+        <div th:if="${reservas == null or reservas.isEmpty()}">
+            <p>No tienes reservas registradas.</p>
+        </div>
+
+        <div th:each="reserva : ${reservas}">
+            <article>
+                <h3 th:text="${reserva.funcion.pelicula.titulo}">
+                    Película reservada
+                </h3>
+
+                <p>
+                    Función:
+                    <span th:text="${reserva.funcion.fechaHora}">Fecha y hora</span>
+                </p>
+
+                <p>
+                    Sala:
+                    <span th:text="${reserva.funcion.sala}">Sala</span>
+                </p>
+
+                <p>
+                    Cantidad de entradas:
+                    <span th:text="${reserva.cantidad}">0</span>
+                </p>
+
+                <p>
+                    Estado:
+                    <span th:text="${reserva.estado}">Estado</span>
+                </p>
+
+                <p>
+                    Fecha de reserva:
+                    <span th:text="${reserva.fechaCreacion}">Fecha</span>
+                </p>
+
+                <form th:if="${reserva.estado.name() == 'CONFIRMADA' and reserva.funcion.fechaHora.isAfter(T(java.time.LocalDateTime).now())}"
+                      th:action="@{/reservas/cancelar/{id}(id=${reserva.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            onclick="return confirm('¿Estás segura de que deseas cancelar esta reserva?');">
+                        Cancelar reserva
+                    </button>
+                </form>
+
+                <p th:if="${reserva.estado.name() == 'CANCELADA'}">
+                    Esta reserva ya fue cancelada.
+                </p>
+            </article>
+
+            <hr>
+        </div>
+    </main>
+
+</body>
+</html>

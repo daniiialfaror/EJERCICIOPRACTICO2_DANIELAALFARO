@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de película</title>
+</head>
+<body>
+
+    <h1>Película</h1>
+
+    <form th:action="@{/admin/peliculas/guardar}"
+          th:object="${pelicula}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Título:</label>
+        <input type="text" th:field="*{titulo}" required>
+        <br><br>
+
+        <label>Género:</label>
+        <input type="text" th:field="*{genero}" required>
+        <br><br>
+
+        <label>Duración en minutos:</label>
+        <input type="number" th:field="*{duracionMin}" min="1" required>
+        <br><br>
+
+        <label>Sinopsis:</label>
+        <textarea th:field="*{sinopsis}"></textarea>
+        <br><br>
+
+        <button type="submit">Guardar película</button>
+    </form>
+
+    <a th:href="@{/admin/peliculas}">Volver</a>
+
+</body>
+</html>

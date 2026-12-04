@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Películas - Cine Luciérnaga</title>
+</head>
+<body>
+
+    <header>
+        <h1>Cine Luciérnaga</h1>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/peliculas}">Películas</a>
+            <a th:href="@{/funciones}">Funciones</a>
+            <a th:href="@{/reservas}">Reservas</a>
+            <a th:href="@{/logout}">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Cartelera de películas</h2>
+
+        <p>Descubre las películas disponibles en nuestro cine.</p>
+
+        <div th:if="${peliculas == null or peliculas.isEmpty()}">
+            <p>No hay películas disponibles actualmente.</p>
+        </div>
+
+        <div th:each="pelicula : ${peliculas}">
+            <article>
+                <h3 th:text="${pelicula.titulo}">Título de la película</h3>
+                <p>
+                    Duración:
+                    <span th:text="${pelicula.duracionMin}">120</span>
+                    minutos
+                </p>
+            </article>
+        </div>
+    </main>
+
+</body>
+</html>

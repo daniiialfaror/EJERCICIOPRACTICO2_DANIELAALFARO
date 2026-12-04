@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrar usuarios</title>
+</head>
+<body>
+
+<h1>Administrar usuarios</h1>
+
+<a th:href="@{/admin/usuarios/nuevo}">Crear usuario</a>
+<a th:href="@{/}">Volver al inicio</a>
+
+<p th:if="${mensaje}" th:text="${mensaje}"></p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Rol</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="usuario : ${usuarios}">
+        <td th:text="${usuario.id}"></td>
+        <td th:text="${usuario.nombre}"></td>
+        <td th:text="${usuario.email}"></td>
+        <td th:text="${usuario.rol.nombre}"></td>
+
+        <td th:text="${usuario.activo ? 'Activo' : 'Inactivo'}"></td>
+
+        <td>
+            <a th:href="@{/admin/usuarios/editar/{id}(id=${usuario.id})}">
+                Editar
+            </a>
+
+            <form th:if="${usuario.activo}"
+                  th:action="@{/admin/usuarios/desactivar/{id}(id=${usuario.id})}"
+                  method="post">
+
+                <button type="submit"
+                        onclick="return confirm('¿Desea desactivar este usuario?')">
+                    Desactivar
+                </button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
